@@ -1,11 +1,11 @@
 ### Header
-Summary: A collection of basic system utilities
-Name: util-linux
-Version: 2.32.1
-Release: 42%{?dist}
-License: GPLv2 and GPLv2+ and LGPLv2+ and BSD with advertising and Public Domain
-Group: System Environment/Base
-URL: http://en.wikipedia.org/wiki/Util-linux
+Summary:              A collection of basic system utilities
+Name:                 util-linux
+Version:              2.32.1
+Release:              44%{?dist}.1
+License:              GPLv2 and GPLv2+ and LGPLv2+ and BSD with advertising and Public Domain
+Group:                System Environment/Base
+URL:                  http://en.wikipedia.org/wiki/Util-linux
 
 ### Macros
 %define upstream_version %{version}
@@ -23,266 +23,280 @@ URL: http://en.wikipedia.org/wiki/Util-linux
 
 
 ### Dependencies
-BuildRequires: audit-libs-devel >= 1.0.6
-BuildRequires: gettext-devel
-BuildRequires: libselinux-devel
-BuildRequires: ncurses-devel
-BuildRequires: pam-devel
-BuildRequires: zlib-devel
-BuildRequires: popt-devel
-BuildRequires: libutempter-devel
-Buildrequires: systemd-devel
-BuildRequires: systemd
-Buildrequires: libuser-devel
-BuildRequires: libcap-ng-devel
-BuildRequires: %{pypkg}-devel
-BuildRequires: gcc
+BuildRequires:        audit-libs-devel >= 1.0.6
+BuildRequires:        gettext-devel
+BuildRequires:        libselinux-devel
+BuildRequires:        ncurses-devel
+BuildRequires:        pam-devel
+BuildRequires:        zlib-devel
+BuildRequires:        popt-devel
+BuildRequires:        libutempter-devel
+Buildrequires:        systemd-devel
+BuildRequires:        systemd
+Buildrequires:        libuser-devel
+BuildRequires:        libcap-ng-devel
+BuildRequires:        %{pypkg}-devel
+BuildRequires:        gcc
 %ifarch ppc64le
-BuildRequires: librtas-devel
+BuildRequires:        librtas-devel
 %endif
-BuildRequires: autoconf
-BuildRequires: automake
-BuildRequires: libtool
-BuildRequires: bison
-BuildRequires: git-core
+BuildRequires:        autoconf
+BuildRequires:        automake
+BuildRequires:        libtool
+BuildRequires:        bison
+BuildRequires:        git-core
 
 ### Sources
-Source0: ftp://ftp.kernel.org/pub/linux/utils/util-linux/v%{upstream_major}/util-linux-%{upstream_version}.tar.xz
-Source1: util-linux-login.pamd
-Source2: util-linux-remote.pamd
-Source3: util-linux-chsh-chfn.pamd
-Source4: util-linux-60-raw.rules
-Source5: adjtime
-Source6: uuidd-tmpfiles.conf
-Source12: util-linux-su.pamd
-Source13: util-linux-su-l.pamd
-Source14: util-linux-runuser.pamd
-Source15: util-linux-runuser-l.pamd
+Source0:              ftp://ftp.kernel.org/pub/linux/utils/util-linux/v%{upstream_major}/util-linux-%{upstream_version}.tar.xz
+Source1:              util-linux-login.pamd
+Source2:              util-linux-remote.pamd
+Source3:              util-linux-chsh-chfn.pamd
+Source4:              util-linux-60-raw.rules
+Source5:              adjtime
+Source6:              uuidd-tmpfiles.conf
+Source12:             util-linux-su.pamd
+Source13:             util-linux-su-l.pamd
+Source14:             util-linux-runuser.pamd
+Source15:             util-linux-runuser-l.pamd
 
 ### Obsoletes & Conflicts & Provides
-Conflicts: initscripts < 9.79-4
-Conflicts: bash-completion < 1:2.1-1
+Conflicts:            initscripts < 9.79-4
+Conflicts:            bash-completion < 1:2.1-1
 # su(1) and runuser(1) merged into util-linux v2.22
-Conflicts: coreutils < 8.20
+Conflicts:            coreutils < 8.20
 # eject has been merged into util-linux v2.22
-Obsoletes: eject <= 2.1.5
-Provides: eject = 2.1.6
+Obsoletes:            eject <= 2.1.5
+Provides:             eject = 2.1.6
 # rfkill has been merged into util-linux v2.31
-Obsoletes: rfkill <= 0.5
-Provides: rfkill = 0.5
+Obsoletes:            rfkill <= 0.5
+Provides:             rfkill = 0.5
 # sulogin, utmpdump merged into util-linux v2.22;
 # last, lastb merged into util-linux v2.24
-Conflicts: sysvinit-tools < 2.88-14
+Conflicts:            sysvinit-tools < 2.88-14
 # old versions of e2fsprogs contain fsck, uuidgen
-Conflicts: e2fsprogs < 1.41.8-5
+Conflicts:            e2fsprogs < 1.41.8-5
 # rename from util-linux-ng back to util-linux
-Obsoletes: util-linux-ng < 2.19
-Provides: util-linux-ng = %{version}-%{release}
-Conflicts: filesystem < 3
-Provides: /bin/dmesg
-Provides: /bin/kill
-Provides: /bin/more
-Provides: /bin/mount
-Provides: /bin/umount
-Provides: /sbin/blkid
-Provides: /sbin/blockdev
-Provides: /sbin/findfs
-Provides: /sbin/fsck
-Provides: /sbin/nologin
+Obsoletes:            util-linux-ng < 2.19
+Provides:             util-linux-ng = %{version}-%{release}
+Conflicts:            filesystem < 3
+Provides:             /bin/dmesg
+Provides:             /bin/kill
+Provides:             /bin/more
+Provides:             /bin/mount
+Provides:             /bin/umount
+Provides:             /sbin/blkid
+Provides:             /sbin/blockdev
+Provides:             /sbin/findfs
+Provides:             /sbin/fsck
+Provides:             /sbin/nologin
 
 Requires(post): coreutils
-Requires: pam >= 1.1.3-7, /etc/pam.d/system-auth
-Requires: audit-libs >= 1.0.6
-Requires: libuuid = %{version}-%{release}
-Requires: libblkid = %{version}-%{release}
-Requires: libmount = %{version}-%{release}
-Requires: libsmartcols = %{version}-%{release}
-Requires: libfdisk = %{version}-%{release}
+Requires:             pam >= 1.1.3-7, /etc/pam.d/system-auth
+Requires:             audit-libs >= 1.0.6
+Requires:             libuuid = %{version}-%{release}
+Requires:             libblkid = %{version}-%{release}
+Requires:             libmount = %{version}-%{release}
+Requires:             libsmartcols = %{version}-%{release}
+Requires:             libfdisk = %{version}-%{release}
 
 ### RHEL-8.0
 ###
 # 151635 - /var/log/secure spam finding lastlog
-Patch0: 0000-login-create-var-log-lastlog.patch
+Patch0:               0000-login-create-var-log-lastlog.patch
 # 1595882 - wipefs should erase also secondary LUKSv2 header
-Patch1: 0001-libblkid-Check-for-a-secondary-LUKS2-header.patch
+Patch1:               0001-libblkid-Check-for-a-secondary-LUKS2-header.patch
 # 1614364 - losetup: /dev/loop1: failed to set up loop device
-Patch2: 0002-losetup-keep-f-and-devname-mutually-exclusive.patch
+Patch2:               0002-losetup-keep-f-and-devname-mutually-exclusive.patch
 # 1614852 - mount man page says sync option has no effect for ext4
-Patch3: 0003-mount-add-ext4-to-some-places-to-the-man-page.patch
+Patch3:               0003-mount-add-ext4-to-some-places-to-the-man-page.patch
 # 1614843 - Man page of logger is missing -S option
-Patch4: 0004-logger-add-S-to-the-man-page.patch
+Patch4:               0004-logger-add-S-to-the-man-page.patch
 # 1614967 - Lslogins doesn't fail with nonexisting username
-Patch5: 0005-lslogins-add-info-about-single-user-output-mode.patch
-Patch6: 0006-lslogins-return-1-on-lslogins-nonexisting.patch
+Patch5:               0005-lslogins-add-info-about-single-user-output-mode.patch
+Patch6:               0006-lslogins-return-1-on-lslogins-nonexisting.patch
 # 1624877 - libuuid: name-based UUIDs are not compatible with RFC4122
-Patch7: 0007-libuuid-fix-name-based-UUIDs.patch
-Patch8: 0008-test-update-UUID-v5-tests.patch
+Patch7:               0007-libuuid-fix-name-based-UUIDs.patch
+Patch8:               0008-test-update-UUID-v5-tests.patch
 # 1656437 - Failing tests from testsuite
-Patch9: 0009-tests-enlarge-backing-file-for-fstab-btrfs.patch
-Patch10: 0010-tests-make-lsns-netnsid-portable.patch
-Patch11: 0011-tests-break-up-large-strings-for-PySys_WriteStdout.patch
+Patch9:               0009-tests-enlarge-backing-file-for-fstab-btrfs.patch
+Patch10:              0010-tests-make-lsns-netnsid-portable.patch
+Patch11:              0011-tests-break-up-large-strings-for-PySys_WriteStdout.patch
 # 1653781 - unable to umount by loop backing file
-Patch12: 0012-libmount-umount-make-mnt_stat_mountpoin-usable-for-r.patch
+Patch12:              0012-libmount-umount-make-mnt_stat_mountpoin-usable-for-r.patch
 # 1655650 - RHEL8.0 - fdisk -l shows the conflicting partitions name for the mpath
-Patch13: 0013-libfdisk-Fix-multipath-partition-seperators-for-user.patch
+Patch13:              0013-libfdisk-Fix-multipath-partition-seperators-for-user.patch
 # 1653413 - blkid: add --no-part-details to not return metadata from empty partitions
-Patch14: 0014-blkid-make-PART_ENTRY_-tags-optional-add-no-part-det.patch
+Patch14:              0014-blkid-make-PART_ENTRY_-tags-optional-add-no-part-det.patch
 
 ### RHEL-8.1
 ###
 # 1681062 - Add gainting tests
-Patch15: 0015-tests-add-missing-ts_check_test_command-calls.patch
-Patch16: 0016-tests-add-use-system-commands.patch
-Patch17: 0017-tests-kill-do-not-use-shell-build-in.patch
-Patch18: 0018-tests-add-missing-TS_CMD_UMOUNT-check.patch
-Patch19: 0019-tests-add-noskip-commands.patch
-Patch20: 0020-tests-add-missing-program-checks.patch
-Patch21: 0021-tests-check-for-tar-and-b-g-zip.patch
-Patch22: 0022-tests-make-mount-oloop-use-more-robust.patch
+Patch15:              0015-tests-add-missing-ts_check_test_command-calls.patch
+Patch16:              0016-tests-add-use-system-commands.patch
+Patch17:              0017-tests-kill-do-not-use-shell-build-in.patch
+Patch18:              0018-tests-add-missing-TS_CMD_UMOUNT-check.patch
+Patch19:              0019-tests-add-noskip-commands.patch
+Patch20:              0020-tests-add-missing-program-checks.patch
+Patch21:              0021-tests-check-for-tar-and-b-g-zip.patch
+Patch22:              0022-tests-make-mount-oloop-use-more-robust.patch
 # 1734553 - RHEL-8: blkid_get_dev() leak file descriptor to underlying block device
-Patch23: 0023-libblkid-fix-file-descriptor-leak-in-blkid_verify.patch
+Patch23:              0023-libblkid-fix-file-descriptor-leak-in-blkid_verify.patch
 # 1719069 - Findmnt warning "recommended root FS passno is 1" for XFS
-Patch24: 0024-findmnt-verify-ignore-passno-for-XFS.patch
+Patch24:              0024-findmnt-verify-ignore-passno-for-XFS.patch
 # 1739179 - partx failed on nvme devices with exit code 1
-Patch25: 0025-partx-don-t-report-ENXIO-as-error-on-d.patch
-Patch26: 0026-partx-document-d-vs.-nr-and-fix-test.patch
+Patch25:              0025-partx-don-t-report-ENXIO-as-error-on-d.patch
+Patch26:              0026-partx-document-d-vs.-nr-and-fix-test.patch
 # 1751447 - improve /proc/self/mountinfo reliability
-Patch27: 0027-libmount-improve-mountinfo-reliability.patch
-Patch28: 0028-libmount-use-fmemopen-in-more-robust-way-coverity-sc.patch
+Patch27:              0027-libmount-improve-mountinfo-reliability.patch
+Patch28:              0028-libmount-use-fmemopen-in-more-robust-way-coverity-sc.patch
 
 ### RHEL-8.2
 ###
 # 1739443 - lscpu reports wrong hypervisor in nested virt on s390x
-Patch29: 0029-lscpu-use-the-first-VM-from-proc-sysinfo.patch
-Patch30: 0030-tests-lscpu-s390-nested-virtualization.patch
+Patch29:              0029-lscpu-use-the-first-VM-from-proc-sysinfo.patch
+Patch30:              0030-tests-lscpu-s390-nested-virtualization.patch
 # 1743555 - command chfn adds some useless commas with GECOS information into /etc/password
-Patch31: 0031-chfn-don-t-append-extra-tailing-commas.patch
-Patch32: 0032-tests-add-new-test-for-chfn-gecos.patch
+Patch31:              0031-chfn-don-t-append-extra-tailing-commas.patch
+Patch32:              0032-tests-add-new-test-for-chfn-gecos.patch
 # 1739443 - lscpu reports wrong hypervisor in nested virt on s390x
-Patch33: 0033-tests-update-lscpu-test-for-RHEL8.patch
+Patch33:              0033-tests-update-lscpu-test-for-RHEL8.patch
 # CI fix
-Patch34: 0034-tests-fdisk-make-sure-we-use-the-same-sizes-for-MD-d.patch
+Patch34:              0034-tests-fdisk-make-sure-we-use-the-same-sizes-for-MD-d.patch
 
 ### RHEL-8.3
 ###
 # 1826251 - remove MD metadata 0.90 based tests from util-linux CI
-Patch35: 0035-tests-mark-MD-tests-with-metadata-v0.90-as-KNOWN-FAI.patch
+Patch35:              0035-tests-mark-MD-tests-with-metadata-v0.90-as-KNOWN-FAI.patch
 # 1812576 - RFE: Bitlocker detection for RHEL 8.3
-Patch36: 0036-libblkid-add-BitLocker-detection.patch
+Patch36:              0036-libblkid-add-BitLocker-detection.patch
 # 1817726 - libblkid BLOCK_SIZE
-Patch37: 0037-blkid-retport-block-size-of-a-filesystem.patch
-Patch38: 0038-libblkid-xfs-fix-sector-size-calculation.patch
+Patch37:              0037-blkid-retport-block-size-of-a-filesystem.patch
+Patch38:              0038-libblkid-xfs-fix-sector-size-calculation.patch
 # 1803753 - col struct char_str c_column field should be of unsigned type and/or larger than 16 bit
-Patch39: 0039-col-make-flush_line-a-little-bit-robust.patch
+Patch39:              0039-col-make-flush_line-a-little-bit-robust.patch
 # 1812118 - mount -a always tries to mount smb3 share subdir despite being already mounted.
-Patch40: 0040-libmount-improve-smb-2-3-support.patch
+Patch40:              0040-libmount-improve-smb-2-3-support.patch
 # 1829245 - mount -a tries to mount already mounted cifs shares when we cannot query up to root dir
-Patch41: 0041-libmount-fix-mount-a-EBUSY-for-cifs.patch
+Patch41:              0041-libmount-fix-mount-a-EBUSY-for-cifs.patch
 # 1848919 - Update losetup man page to fix "--direct-io" defaults
-Patch42: 0042-Manual-pages-losetup.8-Fix-direct-io-defaults.patch
+Patch42:              0042-Manual-pages-losetup.8-Fix-direct-io-defaults.patch
 
 ### RHEL-8.4
 ###
 # 1884194 - RHEL-8: chrt command does not support the -R option
-Patch43: 0043-chrt-use-SCHED_FLAG_RESET_ON_FORK-for-sched_setattr.patch
-Patch44: 0044-chrt-don-t-restrict-reset-on-fork-add-more-info-to-m.patch
+Patch43:              0043-chrt-use-SCHED_FLAG_RESET_ON_FORK-for-sched_setattr.patch
+Patch44:              0044-chrt-don-t-restrict-reset-on-fork-add-more-info-to-m.patch
 # 1855759 -  mount.8: clarify (no)suid behavior on file capabilities
-Patch45: 0045-mount.8-clarify-no-suid-behavior-on-file-capabilitie.patch
+Patch45:              0045-mount.8-clarify-no-suid-behavior-on-file-capabilitie.patch
 # 1861670 - lsblk can not show serial information for virtio disk
-Patch46: 0046-lsblk-Fall-back-to-ID_SERIAL.patch
+Patch46:              0046-lsblk-Fall-back-to-ID_SERIAL.patch
 # 1883783 - lscpu: avoid segfault on PowerPC systems with valid hardware configurations
-Patch47: 0047-lscpu-avoid-segfault-on-PowerPC-systems-with-valid-h.patch
+Patch47:              0047-lscpu-avoid-segfault-on-PowerPC-systems-with-valid-h.patch
 # 1900498 - libfdisk/libmount: backport two patches for upstream systemd
-Patch48: 0048-libfdisk-count-gaps-to-possible-size-when-resize.patch
-Patch49: 0049-libmount-parser-fix-memory-leak-on-error-before-end-.patch
+Patch48:              0048-libfdisk-count-gaps-to-possible-size-when-resize.patch
+Patch49:              0049-libmount-parser-fix-memory-leak-on-error-before-end-.patch
 # 1883056 - lscpu support for Fujitsu A64FX
-Patch50: 0050-lscpu-update-ARM-identifiers-tables.patch
-Patch51: 0051-lscpu-use-cluster-on-aarch64-machine-which-doesn-t-h.patch
-Patch52: 0052-lscpu-dmi-split-to-parse-dmi-table.patch
-Patch53: 0053-lscpu-add-helper-to-get-physical-sockets.patch
-Patch54: 0054-lscpu-show-physical-socket-on-aarch64-without-ACPI-P.patch
+Patch50:              0050-lscpu-update-ARM-identifiers-tables.patch
+Patch51:              0051-lscpu-use-cluster-on-aarch64-machine-which-doesn-t-h.patch
+Patch52:              0052-lscpu-dmi-split-to-parse-dmi-table.patch
+Patch53:              0053-lscpu-add-helper-to-get-physical-sockets.patch
+Patch54:              0054-lscpu-show-physical-socket-on-aarch64-without-ACPI-P.patch
 # 1882740 lscpu: use SMBIOS Type 4 strings for CPU vendor and model on ARM
-Patch55: 0055-lscpu-arm-read-vendor-and-model-from-BIOS.patch
+Patch55:              0055-lscpu-arm-read-vendor-and-model-from-BIOS.patch
 # 1900498 - libfdisk/libmount: backport two patches for upstream systemd
-Patch56: 0056-tests-update-sfdisk-resize.patch
+Patch56:              0056-tests-update-sfdisk-resize.patch
 
 ### RHEL-8.5
 ###
 # 1906157 - after su from root to a normal user mesg is unable to show current status
-Patch57: 0057-mesg-use-only-stat-to-get-the-current-terminal-statu.patch
+Patch57:              0057-mesg-use-only-stat-to-get-the-current-terminal-statu.patch
 # 1917852 - findmnt: add option to list all fs-independent flags
-Patch58: 0058-findmnt-add-option-to-list-all-fs-independent-flags.patch
+Patch58:              0058-findmnt-add-option-to-list-all-fs-independent-flags.patch
 # 1922299 - throws error using /sbin/nologin: invalid option -- 'c'
-Patch59: 0059-nologin-Prevent-error-from-su-c.patch
-Patch60: 0060-nologin-silently-ignore-well-known-shell-command-lin.patch
+Patch59:              0059-nologin-Prevent-error-from-su-c.patch
+Patch60:              0060-nologin-silently-ignore-well-known-shell-command-lin.patch
 # 1940607 - lsblk sometimes returns block devices in wrong order with --pairs
-Patch61: 0061-libsmartcols-introduce-default-sort-column.patch
+Patch61:              0061-libsmartcols-introduce-default-sort-column.patch
 # 1919529 - [RFE] RHEL-8: Support option flags with mount(8) --bind
-Patch62: 0062-libmount-accept-another-flags-on-MS_REMOUNT-MS_BIND.patch
+Patch62:              0062-libmount-accept-another-flags-on-MS_REMOUNT-MS_BIND.patch
 # 1946921 - RHEL8: mount --rbind -o rprivate doesn't do recursive bind mount
-Patch63: 0063-libmount-improve-MS_REC-usage.patch
+Patch63:              0063-libmount-improve-MS_REC-usage.patch
 
 ### RHEL-8.6
 ###
 # 1988955 - script command continues without stopping.
-Patch64: 0064-script-be-sensitive-to-another-SIGCHLD-ssi_codes.patch
+Patch64:              0064-script-be-sensitive-to-another-SIGCHLD-ssi_codes.patch
 # 2041498 - incorrect partition size calculation for BLKPG_* ioctls
-Patch65: 0065-libfdisk-fix-partition-calculation-for-BLKPG_-ioctls.patch
-Patch66: 0066-libfdisk-fix-fdisk_reread_changes-for-extended-parti.patch
+Patch65:              0065-libfdisk-fix-partition-calculation-for-BLKPG_-ioctls.patch
+Patch66:              0066-libfdisk-fix-fdisk_reread_changes-for-extended-parti.patch
 # 2011602 - logger from util-linux incorrectly handles long messages
-Patch67: 0067-logger-fix-size-use-for-stdin.patch
+Patch67:              0067-logger-fix-size-use-for-stdin.patch
 # 1916151 - [RFE] spread fstrim.timer across time
-Patch68: 0068-fstrim-improve-timer-setting.patch
+Patch68:              0068-fstrim-improve-timer-setting.patch
 # 1894192 - Update or backport setpriv --pdeathsig
-Patch69: 0069-setpriv-implement-option-to-set-parent-death-signal.patch
+Patch69:              0069-setpriv-implement-option-to-set-parent-death-signal.patch
 # 2026511 - blkid fails to complete when targeting  non-block devices
-Patch70: 0070-lib-sys-add-sysfs_chrdev_devno_to_devname.patch
-Patch71: 0071-libblkid-check-UBI-char-device-name.patch
-Patch72: 0072-blkid-check-device-type-and-name-before-probe.patch
-Patch73: 0073-blkid-don-t-print-all-devices-if-only-garbage-specif.patch
+Patch70:              0070-lib-sys-add-sysfs_chrdev_devno_to_devname.patch
+Patch71:              0071-libblkid-check-UBI-char-device-name.patch
+Patch72:              0072-blkid-check-device-type-and-name-before-probe.patch
+Patch73:              0073-blkid-don-t-print-all-devices-if-only-garbage-specif.patch
 # 1950187 - Ambient capabilities failed to applied to non-root user even when correct rules are in /etc/security/capability.conf
-Patch74: 0074-Complete-Linux-PAM-compliance-for-forked-child-in-su.patch
+Patch74:              0074-Complete-Linux-PAM-compliance-for-forked-child-in-su.patch
 # 2058176 - losetup Retry LOOP_SET_STATUS64 on EAGAIN
-Patch75: 0075-lib-loopdev-retry-LOOP_SET_STATUS64-and-LOOP_SET_BLO.patch
+Patch75:              0075-lib-loopdev-retry-LOOP_SET_STATUS64-and-LOOP_SET_BLO.patch
 
 ### RHEL-8.7
 ###
 # 2060030 - Please backport patches for atari partition detection to RHEL 8
-Patch76: 0076-libblkid-fix-Atari-prober-logic.patch
-Patch77: 0077-libblkid-make-Atari-more-robust.patch
-Patch78: 0078-libblkid-allow-a-lot-of-mac-partitions.patch
-Patch79: 0079-libblkid-limit-amount-of-parsed-partitions.patch
-Patch80: 0080-libblkid-mac-make-sure-block-size-is-large-enough-fu.patch
+Patch76:              0076-libblkid-fix-Atari-prober-logic.patch
+Patch77:              0077-libblkid-make-Atari-more-robust.patch
+Patch78:              0078-libblkid-allow-a-lot-of-mac-partitions.patch
+Patch79:              0079-libblkid-limit-amount-of-parsed-partitions.patch
+Patch80:              0080-libblkid-mac-make-sure-block-size-is-large-enough-fu.patch
 # 2069187 - Internal testsuite for lscpu failed on aarch64
-Patch81: 0081-lscpu-don-t-read-from-HW-when-use-sys-snapshot.patch
+Patch81:              0081-lscpu-don-t-read-from-HW-when-use-sys-snapshot.patch
 # 2093166 - lslogins reports incorrect "Password is locked" status
-Patch82: 0082-lslogins-improve-prefixes-interpretation.patch
+Patch82:              0082-lslogins-improve-prefixes-interpretation.patch
 # 2060030 - Please backport patches for atari partition detection to RHEL 8
-Patch83: 0083-tests-update-atari-blkid-tests.patch
-Patch84: 0084-tests-update-atari-partx-tests.patch
+Patch83:              0083-tests-update-atari-blkid-tests.patch
+Patch84:              0084-tests-update-atari-partx-tests.patch
 
 ### RHEL-8.8
 ###
 # 2141969 - Add --cont-clock feature for libuuid and uuidd [rhel-8]
-Patch85: 0085-libuuid-Implement-continuous-clock-handling-for-time.patch
-Patch86: 0086-libuuid-check-clock-value-from-LIBUUID_CLOCK_FILE.patch
+Patch85:              0085-libuuid-Implement-continuous-clock-handling-for-time.patch
+Patch86:              0086-libuuid-check-clock-value-from-LIBUUID_CLOCK_FILE.patch
 # 2121699 - fstrim -av fails to trim root filesystem on Red Hat Coreos 
-Patch87: 0087-fstrim-backport-entries-de-duplication.patch
+Patch87:              0087-fstrim-backport-entries-de-duplication.patch
 # 2142496 - update upstream tests
-Patch88: 0088-tests-don-t-reply-on-scsi_debug-partitions.patch
+Patch88:              0088-tests-don-t-reply-on-scsi_debug-partitions.patch
 # 2149394 - umount outputs inaccurate error message when umount() fails with EACCES
-Patch89: 0089-libmount-use-generic-error-message-for-EACCES-on-umo.patch
+Patch89:              0089-libmount-use-generic-error-message-for-EACCES-on-umo.patch
 # 2159544 - lslogins "Password is locked" status changed in util-linux-2.32.1-38
-Patch90: 0090-lslogins-man-explain-password-statuses.patch
+Patch90:              0090-lslogins-man-explain-password-statuses.patch
 # 2160321 - [last] ut->ut_user is not null terminated
-Patch91: 0091-last-sync-utmp-strings-use-with-upstream-code.patch
-Patch92: 0092-last-use-full-size-of-the-username.patch
+Patch91:              0091-last-sync-utmp-strings-use-with-upstream-code.patch
+Patch92:              0092-last-use-full-size-of-the-username.patch
 
 ### RHEL-8.9
 ###
 # 2180413 - Backport hint about systemd daemon-reload
-Patch93: 0093-include-c-add-cmp_timespec-and-cmp_stat_mtime.patch
-Patch94: 0094-mount-add-hint-about-systemctl-daemon-reload.patch
+Patch93:              0093-include-c-add-cmp_timespec-and-cmp_stat_mtime.patch
+Patch94:              0094-mount-add-hint-about-systemctl-daemon-reload.patch
+# 2117355 - Add additional documentation for fstab.
+Patch95:              0095-fstab-add-hint-about-systemd-reload.patch
+# 2184728 - libuuid - downport cache related patch
+Patch96:              0096-libuuid-backport-cache-handling-from-upstream.patch
+# 2188894 - The swapon man page of -p(priority) option shows incorrect.
+Patch97:              0097-swapon-man-fix-priority-description.patch
+# 2227097 - wall(1) fails when trying to use seat0
+Patch98:              0098-wall-do-not-error-for-ttys-that-do-not-exist.patch
+
+### RHEL-8.9.Z
+###
+# RHEL-13741 - lscpu: avoid EBUSY on cpuinfo_max_freq
+Patch99:              0099-lscpu-avoid-EBUSY-on-cpuinfo_max_freq.patch
+Patch100:             0001-recreate-blkid-patch.patch
 
 
 %description
@@ -293,22 +307,22 @@ program.
 
 
 %package -n libfdisk
-Summary: Partitioning library for fdisk-like programs.
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libuuid = %{version}-%{release}
-Requires: libblkid = %{version}-%{release}
+Summary:              Partitioning library for fdisk-like programs.
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libuuid = %{version}-%{release}
+Requires:             libblkid = %{version}-%{release}
 
 %description -n libfdisk
 This is library for fdisk-like programs, part of util-linux.
 
 
 %package -n libfdisk-devel
-Summary:  Partitioning library for fdisk-like programs.
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libfdisk = %{version}-%{release}
-Requires: pkgconfig
+Summary:              Partitioning library for fdisk-like programs.
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libfdisk = %{version}-%{release}
+Requires:             pkgconfig
 
 %description -n libfdisk-devel
 This is development library and headers for fdisk-like programs,
@@ -316,20 +330,20 @@ part of util-linux.
 
 
 %package -n libsmartcols
-Summary: Formatting library for ls-like programs.
-Group: Development/Libraries
-License: LGPLv2+
+Summary:              Formatting library for ls-like programs.
+Group:                Development/Libraries
+License:              LGPLv2+
 
 %description -n libsmartcols
 This is library for ls-like terminal programs, part of util-linux.
 
 
 %package -n libsmartcols-devel
-Summary: Formatting library for ls-like programs.
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libsmartcols = %{version}-%{release}
-Requires: pkgconfig
+Summary:              Formatting library for ls-like programs.
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libsmartcols = %{version}-%{release}
+Requires:             pkgconfig
 
 %description -n libsmartcols-devel
 This is development library and headers for ls-like terminal programs,
@@ -337,23 +351,23 @@ part of util-linux.
 
 
 %package -n libmount
-Summary: Device mounting library
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libblkid = %{version}-%{release}
-Requires: libuuid = %{version}-%{release}
-Conflicts: filesystem < 3
+Summary:              Device mounting library
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libblkid = %{version}-%{release}
+Requires:             libuuid = %{version}-%{release}
+Conflicts:            filesystem < 3
 
 %description -n libmount
 This is the device mounting library, part of util-linux.
 
 
 %package -n libmount-devel
-Summary: Device mounting library
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libmount = %{version}-%{release}
-Requires: pkgconfig
+Summary:              Device mounting library
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libmount = %{version}-%{release}
+Requires:             pkgconfig
 
 %description -n libmount-devel
 This is the device mounting development library and headers,
@@ -361,11 +375,11 @@ part of util-linux.
 
 
 %package -n libblkid
-Summary: Block device ID library
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libuuid = %{version}-%{release}
-Conflicts: filesystem < 3
+Summary:              Block device ID library
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libuuid = %{version}-%{release}
+Conflicts:            filesystem < 3
 Requires(post): coreutils
 
 %description -n libblkid
@@ -373,11 +387,11 @@ This is block device identification library, part of util-linux.
 
 
 %package -n libblkid-devel
-Summary: Block device ID library
-Group: Development/Libraries
-License: LGPLv2+
-Requires: libblkid = %{version}-%{release}
-Requires: pkgconfig
+Summary:              Block device ID library
+Group:                Development/Libraries
+License:              LGPLv2+
+Requires:             libblkid = %{version}-%{release}
+Requires:             pkgconfig
 
 %description -n libblkid-devel
 This is the block device identification development library and headers,
@@ -385,10 +399,10 @@ part of util-linux.
 
 
 %package -n libuuid
-Summary: Universally unique ID library
-Group: Development/Libraries
-License: BSD
-Conflicts: filesystem < 3
+Summary:              Universally unique ID library
+Group:                Development/Libraries
+License:              BSD
+Conflicts:            filesystem < 3
 
 %description -n libuuid
 This is the universally unique ID library, part of util-linux.
@@ -403,11 +417,11 @@ across a network.
 See also the "uuid" package, which is a separate implementation.
 
 %package -n libuuid-devel
-Summary: Universally unique ID library
-Group: Development/Libraries
-License: BSD
-Requires: libuuid = %{version}-%{release}
-Requires: pkgconfig
+Summary:              Universally unique ID library
+Group:                Development/Libraries
+License:              BSD
+Requires:             libuuid = %{version}-%{release}
+Requires:             pkgconfig
 
 %description -n libuuid-devel
 This is the universally unique ID development library and headers,
@@ -424,11 +438,11 @@ See also the "uuid-devel" package, which is a separate implementation.
 
 
 %package -n uuidd
-Summary: Helper daemon to guarantee uniqueness of time-based UUIDs
-Group: System Environment/Daemons
-Requires: libuuid = %{version}-%{release}
-License: GPLv2
-Requires: systemd
+Summary:              Helper daemon to guarantee uniqueness of time-based UUIDs
+Group:                System Environment/Daemons
+Requires:             libuuid = %{version}-%{release}
+License:              GPLv2
+Requires:             systemd
 Requires(pre): shadow-utils
 Requires(post): systemd-units
 Requires(preun): systemd-units
@@ -440,12 +454,12 @@ SMP systems.
 
 
 %package -n %{pypkg}-libmount
-Summary: Python bindings for the libmount library
-Group: Development/Libraries
-Requires: libmount = %{version}-%{release}
-Requires: libblkid = %{version}-%{release}
-Requires: libuuid = %{version}-%{release}
-License: LGPLv2+
+Summary:              Python bindings for the libmount library
+Group:                Development/Libraries
+Requires:             libmount = %{version}-%{release}
+Requires:             libblkid = %{version}-%{release}
+Requires:             libuuid = %{version}-%{release}
+License:              LGPLv2+
 
 %description -n %{pypkg}-libmount
 The libmount-python package contains a module that permits applications
@@ -455,10 +469,10 @@ mountinfo, etc) and mount filesystems.
 
 
 %package -n util-linux-user
-Summary: libuser based util-linux utilities
-Group: System Environment/Base
-Requires: util-linux = %{version}-%{release}
-License: GPLv2
+Summary:              libuser based util-linux utilities
+Group:                System Environment/Base
+Requires:             util-linux = %{version}-%{release}
+License:              GPLv2
 
 %description -n util-linux-user
 chfn and chsh utilities with dependence on libuser
@@ -1132,6 +1146,18 @@ fi
 %{_libdir}/python*/site-packages/libmount/
 
 %changelog
+* Tue May 14 2024 Matthew Hink <mhink@ciq.com> <> - 2.32.1-44
+- Add blkid patch per SECO-28 ticket
+
+* Wed Jan 10 2024 Karel Zak <kzak@redhat.com> 2.32.1-44.el8_9.1
+- fix RHEL-13741 - lscpu: avoid EBUSY on cpuinfo_max_freq
+
+* Thu Aug 10 2023 Karel Zak <kzak@redhat.com> 2.32.1-43
+- fix #2117355 - Add additional documentation for fstab
+- fix #2184728 - libuuid - downport cache related patch
+- fix #2188894 - The swapon man page of -p(priority) option shows incorrect.
+- fix #2227097 - wall(1) fail when trying to use seat0
+
 * Thu Mar 30 2023 Karel Zak <kzak@redhat.com> 2.32.1-42
 - fix #2180413 - Backport hint about systemd daemon-reload
 

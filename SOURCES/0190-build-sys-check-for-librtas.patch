@@ -1,0 +1,33 @@
+From b4861ab42477e0c4c417b53412a653d24baee482 Mon Sep 17 00:00:00 2001
+From: Karel Zak <kzak@redhat.com>
+Date: Tue, 6 Aug 2019 12:17:38 +0200
+Subject: [PATCH] build-sys: check for librtas
+
+Signed-off-by: Karel Zak <kzak@redhat.com>
+Addresses: https://bugzilla.redhat.com/show_bug.cgi?id=1734261
+---
+ configure.ac | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/configure.ac b/configure.ac
+index 7381a9e5e..4c5d098e6 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -360,6 +360,14 @@ AC_CHECK_FUNCS([openat fstatat unlinkat], [have_openat=yes], [have_openat=no])
+ AC_CHECK_FUNCS([ioperm iopl], [have_io=yes])
+ AC_CHECK_FUNCS([open_memstream], [have_open_memstream=yes],[have_open_memstream=no])
+ 
++
++AC_CHECK_LIB([rtas], [rtas_get_sysparm], [
++        RTAS_LIBS="-lrtas"
++        AC_DEFINE_UNQUOTED([HAVE_LIBRTAS], [1], [Define if librtas exists]), [],
++])
++AC_SUBST([RTAS_LIBS])
++
++
+ AC_CHECK_MEMBER(struct sockaddr.sa_len,
+ 		AC_DEFINE_UNQUOTED(HAVE_SA_LEN,1,[Define if struct sockaddr contains sa_len]),,
+ 	[#include <sys/types.h>
+-- 
+2.21.0
+

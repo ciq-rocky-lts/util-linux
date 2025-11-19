@@ -1,0 +1,60 @@
+From 272457b71bed808c39fad3ec390ad43118d28899 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas@t-8ch.de>
+Date: Tue, 29 Aug 2023 12:31:35 +0200
+Subject: [PATCH] libblkid: (jmicron_raid) use checksum APIs
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Thomas Weißschuh <thomas@t-8ch.de>
+---
+ libblkid/src/superblocks/jmicron_raid.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/libblkid/src/superblocks/jmicron_raid.c b/libblkid/src/superblocks/jmicron_raid.c
+index cd84c9dcbcb..65e05b624d7 100644
+--- a/libblkid/src/superblocks/jmicron_raid.c
++++ b/libblkid/src/superblocks/jmicron_raid.c
+@@ -51,22 +51,22 @@ struct jm_metadata {
+ 	uint8_t		filler2[0x20];
+ } __attribute__ ((packed));
+ 
+-static int jm_checksum(const struct jm_metadata *jm)
++static int jm_checksum(blkid_probe pr, const struct jm_metadata *jm)
+ {
+-        size_t count = sizeof(*jm) / sizeof(uint16_t);
+-        uint16_t sum = 0;
+-        unsigned char *ptr = (unsigned char *) jm;
++	size_t count = sizeof(*jm) / sizeof(uint16_t);
++	uint16_t sum = 0;
++	unsigned char *ptr = (unsigned char *) jm;
+ 
+-        while (count--) {
+-                uint16_t val;
++	while (count--) {
++		uint16_t val;
+ 
+-                memcpy(&val, ptr, sizeof(uint16_t));
+-                sum += le16_to_cpu(val);
++		memcpy(&val, ptr, sizeof(uint16_t));
++		sum += le16_to_cpu(val);
+ 
+-                ptr += sizeof(uint16_t);
+-        }
++		ptr += sizeof(uint16_t);
++	}
+ 
+-        return sum == 0 || sum == 1;
++	return blkid_probe_verify_csum(pr, sum == 0 || sum == 1, 1);
+ }
+ 
+ static int probe_jmraid(blkid_probe pr,
+@@ -91,7 +91,7 @@ static int probe_jmraid(blkid_probe pr,
+ 	if (memcmp(jm->signature, JM_SIGNATURE, sizeof(JM_SIGNATURE) - 1) != 0)
+ 		return 1;
+ 
+-	if (!jm_checksum(jm))
++	if (!jm_checksum(pr, jm))
+ 		return 1;
+ 
+ 	if (jm->mode > 5)

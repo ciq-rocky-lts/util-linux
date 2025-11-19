@@ -1,0 +1,35 @@
+From 956e40558342f0b33658427c43d5b09b37e581f7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas@t-8ch.de>
+Date: Sun, 1 Oct 2023 00:07:59 +0200
+Subject: [PATCH] libblkid: (jmicron_raid) validate size in standard minsz
+ predicate
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Thomas Weißschuh <thomas@t-8ch.de>
+---
+ libblkid/src/superblocks/jmicron_raid.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/libblkid/src/superblocks/jmicron_raid.c b/libblkid/src/superblocks/jmicron_raid.c
+index 65e05b624d7..4587075cacc 100644
+--- a/libblkid/src/superblocks/jmicron_raid.c
++++ b/libblkid/src/superblocks/jmicron_raid.c
+@@ -75,8 +75,6 @@ static int probe_jmraid(blkid_probe pr,
+ 	uint64_t off;
+ 	const struct jm_metadata *jm;
+ 
+-	if (pr->size < 0x10000)
+-		return 1;
+ 	if (!S_ISREG(pr->mode) && !blkid_probe_is_wholedisk(pr))
+ 		return 1;
+ 
+@@ -109,6 +107,7 @@ static int probe_jmraid(blkid_probe pr,
+ const struct blkid_idinfo jmraid_idinfo = {
+ 	.name		= "jmicron_raid_member",
+ 	.usage		= BLKID_USAGE_RAID,
++	.minsz		= 0x10000,
+ 	.probefunc	= probe_jmraid,
+ 	.magics		= BLKID_NONE_MAGIC
+ };

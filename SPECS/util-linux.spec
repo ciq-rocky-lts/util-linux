@@ -2,7 +2,7 @@
 Summary: A collection of basic system utilities
 Name: util-linux
 Version: 2.37.4
-Release: 21.1%{?dist}
+Release: 21.2%{?dist}
 License: GPLv2 and GPLv2+ and LGPLv2+ and BSD with advertising and Public Domain
 URL: http://en.wikipedia.org/wiki/Util-linux
 
@@ -236,6 +236,10 @@ Patch81: 0081-lib-timeutils-parse_timestamp-fix-second-parsing.patch
 # RHEL-56983 - sulogin: fix POSIX locale use
 Patch82: 0082-sulogin-fix-POSIX-locale-use.patch
 Patch83: util-linux-2.37.4-CVE-2025-14104.patch
+# CVE-2026-53613
+Patch84: util-linux-2.37.4-CVE-2026-53613.patch
+# CVE-2026-53615
+Patch85: util-linux-2.37.4-CVE-2026-53615_p1.patch
 
 
 %description
@@ -1071,6 +1075,10 @@ fi
 %{_libdir}/python*/site-packages/libmount/
 
 %changelog
+* Tue Nov 24 2026 pmp <packager@ciq.com> - 2.37.4-21.2
+- Fix CVE-2026-53613
+- Fix CVE-2026-53615
+
 * Fri Feb 27 2026 Max Spevack <max@ciq.com> - 2.37.4-21.1
 - Fix CVE-2025-14104
 
